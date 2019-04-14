@@ -17,7 +17,7 @@ Wiki내의 정보는 이 프로젝트내에서 다운로드할 수 있는 버전
  * [변경이력][history]
  * [[Emuera스레드|Thread]]
 ## eramaker basic 개발자용 정보
- * [[사용법|EmuDic]]
+ * [[용어집|EmuDic]]
  * [[디버깅 커맨드|debugcom ]]
  * [[디버깅 모드|debug ]]
  * [[_replace.csv|replace ]]
