@@ -11,19 +11,19 @@
 @SYSTEM_TITLE中でBEGIN命令やLOADDATA命令が行われずにRETURNされると次に実行する処理がなくなりエラー終了する。
 
 @SYSTEM_TITLEが定義されていなければ標準のタイトル処理を行う。  
-標準のタイトル画面の"![0] 最初からはじめる"などの文字は変更可能である。  
+標準のタイトル画面の"[0] 最初からはじめる"などの文字は変更可能である。  
 詳細は[replace _replace.csv]を参照。
 
-"![0] 最初からはじめる"が選択された場合、まずデータの初期化を行う。  
+"[0] 最初からはじめる"が選択された場合、まずデータの初期化を行う。  
 具体的にはSTRやPRINTLVの初期値の設定（RESETDATA命令と同じ）、ADDCHARA 0など。  
 次にBEGIN FIRSTを実行し、FIRSTへ遷移する。
 
-"![1] ロードしてはじめる"が選択された場合、@TITLE_LOADGAMEが定義されていればそれを呼び出す。  
+"[1] ロードしてはじめる"が選択された場合、@TITLE_LOADGAMEが定義されていればそれを呼び出す。  
 定義されていなければ標準のロード画面を表示する。  
 LOADGAMEで呼ばれる画面とは微妙に異なる。
 
 ## FIRST
-タイトル画面で"![0] 最初からはじめる"を選んだ時、およびBEGIN FIRST実行後。  
+タイトル画面で"[0] 最初からはじめる"を選んだ時、およびBEGIN FIRST実行後。  
 @EVENTFIRST内でBEGIN命令が行われなかった場合、次に実行する処理がなくなりエラー終了する。  
 [[Thumb(first.gif, size=120x120, caption=フロー図)]]
 
@@ -64,7 +64,7 @@ CALLTRAIN命令に関しては[[拡張命令|excom]]を参照。
 
 @SHOW_STATUS呼び出し後に実行可能なTRAINを表示する。  
 TRAINNAMEが定義されているものについて、@COM_ABLExxを探す。  
-探索範囲（図中のMAX_TRAIN）はEmueraでは!VariableSize.csvで指定したTRAINNAMEの範囲まで、eramakerなら2147483647まで。  
+探索範囲（図中のMAX_TRAIN）はEmueraではVariableSize.csvで指定したTRAINNAMEの範囲まで、eramakerなら2147483647まで。  
 @COM_ABLExxが定義されていないか、0以外の値を返したなら実行可能なのでTRAINNAMEを表示する。  
 @COM_ABLExxが0を返したなら実行できないのでTRAINNAMEを表示しない。  
 この時に実行可能かどうかを記憶しておく。（実行時に再度@COM_ABLExxを呼び出すわけではない。）
