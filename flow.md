@@ -1,137 +1,137 @@
-=== フロー図
-フロー図は[http://logicnet.dk/DiagramDesigner/ DiagramDesigner]を用いて作成した。[[BR]]
-データファイルは[[LinkAttach(flow1821.ddd, caption=こちら)]]。
+# フロー図
+フロー図は[[http://logicnet.dk/DiagramDesigner/ DiagramDesigner]]を用いて作成した。  
+データファイルは[[LinkAttach(flow1821.ddd, caption=こちら)]]。 
 
 以下の説明文中で特に明示されていない場合は文の主語はEmuera.exeである。
 
-==== TITLE
+## TITLE
 起動してerbを読み終えた後、およびBEGIN TITLE実行後。
 [[Thumb(title.gif, size=240x240, caption=フロー図)]]
-@SYSTEM_TITLEが定義されていればそれを呼び出し、他には何もしない。[[BR]]
+@SYSTEM_TITLEが定義されていればそれを呼び出し、他には何もしない。  
 @SYSTEM_TITLE中でBEGIN命令やLOADDATA命令が行われずにRETURNされると次に実行する処理がなくなりエラー終了する。
 
-@SYSTEM_TITLEが定義されていなければ標準のタイトル処理を行う。[[BR]]
-標準のタイトル画面の"![0] 最初からはじめる"などの文字は変更可能である。[[BR]]
+@SYSTEM_TITLEが定義されていなければ標準のタイトル処理を行う。  
+標準のタイトル画面の"![0] 最初からはじめる"などの文字は変更可能である。  
 詳細は[replace _replace.csv]を参照。
 
-"![0] 最初からはじめる"が選択された場合、まずデータの初期化を行う。[[BR]]
-具体的にはSTRやPRINTLVの初期値の設定（RESETDATA命令と同じ）、ADDCHARA 0など。[[BR]]
+"![0] 最初からはじめる"が選択された場合、まずデータの初期化を行う。  
+具体的にはSTRやPRINTLVの初期値の設定（RESETDATA命令と同じ）、ADDCHARA 0など。  
 次にBEGIN FIRSTを実行し、FIRSTへ遷移する。
 
-"![1] ロードしてはじめる"が選択された場合、@TITLE_LOADGAMEが定義されていればそれを呼び出す。[[BR]]
-定義されていなければ標準のロード画面を表示する。[[BR]]
+"![1] ロードしてはじめる"が選択された場合、@TITLE_LOADGAMEが定義されていればそれを呼び出す。  
+定義されていなければ標準のロード画面を表示する。  
 LOADGAMEで呼ばれる画面とは微妙に異なる。
 
-==== FIRST
-タイトル画面で"![0] 最初からはじめる"を選んだ時、およびBEGIN FIRST実行後。[[BR]]
-@EVENTFIRST内でBEGIN命令が行われなかった場合、次に実行する処理がなくなりエラー終了する。[[BR]]
+## FIRST
+タイトル画面で"![0] 最初からはじめる"を選んだ時、およびBEGIN FIRST実行後。  
+@EVENTFIRST内でBEGIN命令が行われなかった場合、次に実行する処理がなくなりエラー終了する。  
 [[Thumb(first.gif, size=120x120, caption=フロー図)]]
 
-==== SHOP
-ロード後、およびBEGIN SHOP実行後。[[BR]]
-ロード後の場合は@EVENTSHOPの処理を行わない。[[BR]]
+## SHOP
+ロード後、およびBEGIN SHOP実行後。  
+ロード後の場合は@EVENTSHOPの処理を行わない。  
 [[Thumb(shop.gif, size=240x240, caption=フロー図)]]
 
 @SHOW_SHOP呼び出し後に入力を要求する。
-この入力において、0～99が入力されると購入処理、それ以外が入力されると@USERSHOPを呼び出す。[[BR]]
-この範囲は_replace.csvによって変更可能である。詳細は[replace _replace.csv]を参照。[[BR]]
+この入力において、0～99が入力されると購入処理、それ以外が入力されると@USERSHOPを呼び出す。  
+この範囲は_replace.csvによって変更可能である。詳細は[replace _replace.csv]を参照。  
 なお、PRINT_ITEMSHOP命令で表示されるアイテムの範囲はITEMNAMEとITEMSALESの要素数のいずれか小さい方まで（標準は1000）。
 
-購入処理が呼ばれた場合、対応するITEMSALESが0以外であるか、MONEYがITEMPRICEより大きいかどうかを判定する。[[BR]]
-購入判定に失敗した場合、再度入力を要求する。[[BR]]
+購入処理が呼ばれた場合、対応するITEMSALESが0以外であるか、MONEYがITEMPRICEより大きいかどうかを判定する。  
+購入判定に失敗した場合、再度入力を要求する。  
 eramakerでは購入に失敗した場合は@SHOW_SHOPからやり直していた。
 
-購入判定に成功した場合、BOUGHT変数にITEM番号を代入し、ITEM:BOUGHTを1増やし、MONEYをITEMPRICE:BOUGHTだけ減らす。[[BR]]
+購入判定に成功した場合、BOUGHT変数にITEM番号を代入し、ITEM:BOUGHTを1増やし、MONEYをITEMPRICE:BOUGHTだけ減らす。  
 @EVENTBUYを呼び出し@SHOW_SHOPへ戻る。
 
 どこかでBEGIN命令が行われない限り、SHOPから出ることはない。
 
-==== TRAIN
+## TRAIN
 BEGIN TRAIN実行後。
 [[Thumb(train.gif, size=240x240, caption=フロー図)]]
 
-まず一部の変数の初期化を行う。[[BR]]
-具体的には、ASSIPLAY:0に0、PREVCOM:0、NEXTCOM:0に-1を代入する。[[BR]]
-さらにTFLAGを全て0にし、全てのキャラのGOTJUEL、TEQUIP、EX、PALAM、SOURCEを全て0にする。[[BR]]
+まず一部の変数の初期化を行う。  
+具体的には、ASSIPLAY:0に0、PREVCOM:0、NEXTCOM:0に-1を代入する。  
+さらにTFLAGを全て0にし、全てのキャラのGOTJUEL、TEQUIP、EX、PALAM、SOURCEを全て0にする。  
 最後に全てのキャラのSTAIN:2に2、STAIN:3に1、STAIN:4に8、その他に0を代入する。
 
-TRAINを出るときには初期化を行わないので、SHOPでセーブするとセーブデータにこれらの値が残ることになる。[[BR]]
-@SAVEINFOなどでキャラのGOTJUEL、TEQUIP、EX、PALAMなどに0を代入しておくことでセーブデータのサイズを節約することができる。[[BR]]
+TRAINを出るときには初期化を行わないので、SHOPでセーブするとセーブデータにこれらの値が残ることになる。  
+@SAVEINFOなどでキャラのGOTJUEL、TEQUIP、EX、PALAMなどに0を代入しておくことでセーブデータのサイズを節約することができる。  
 
-NEXTCOMに非負の値を代入した場合の動作は重大な不具合を抱えているためここでは解説しない。[[BR]]
-EmueraのNEXTCOMは旧来のコードの動作を前記不具合を含めて再現する目的で実装されたものであり、新規の利用は想定されていない。[[BR]]
-CALLTRAIN命令に関しては[excom 拡張命令]を参照。
+NEXTCOMに非負の値を代入した場合の動作は重大な不具合を抱えているためここでは解説しない。  
+EmueraのNEXTCOMは旧来のコードの動作を前記不具合を含めて再現する目的で実装されたものであり、新規の利用は想定されていない。  
+CALLTRAIN命令に関しては[[拡張命令|excom]]を参照。
 
-@SHOW_STATUS呼び出し後に実行可能なTRAINを表示する。[[BR]]
-TRAINNAMEが定義されているものについて、@COM_ABLExxを探す。[[BR]]
-探索範囲（図中のMAX_TRAIN）はEmueraでは!VariableSize.csvで指定したTRAINNAMEの範囲まで、eramakerなら2147483647まで。[[BR]]
-@COM_ABLExxが定義されていないか、0以外の値を返したなら実行可能なのでTRAINNAMEを表示する。[[BR]]
-@COM_ABLExxが0を返したなら実行できないのでTRAINNAMEを表示しない。[[BR]]
+@SHOW_STATUS呼び出し後に実行可能なTRAINを表示する。  
+TRAINNAMEが定義されているものについて、@COM_ABLExxを探す。  
+探索範囲（図中のMAX_TRAIN）はEmueraでは!VariableSize.csvで指定したTRAINNAMEの範囲まで、eramakerなら2147483647まで。  
+@COM_ABLExxが定義されていないか、0以外の値を返したなら実行可能なのでTRAINNAMEを表示する。  
+@COM_ABLExxが0を返したなら実行できないのでTRAINNAMEを表示しない。  
 この時に実行可能かどうかを記憶しておく。（実行時に再度@COM_ABLExxを呼び出すわけではない。）
 
-TRAINNAMEの表示が終わったら@SHOW_USERCOMを呼び出す。[[BR]]
-@SHOW_USERCOM後、入力の前にUP、DOWN、LOSEBASEを初期化する。[[BR]]
+TRAINNAMEの表示が終わったら@SHOW_USERCOMを呼び出す。  
+@SHOW_USERCOM後、入力の前にUP、DOWN、LOSEBASEを初期化する。  
 その後、入力を要求する。
 
-入力結果を先の@COM_ABLExxの結果と照らし合わせ、実行可能なコマンドであれば対応する@COMxxを呼び出す流れになる。[[BR]]
-まず、SELECTCOM変数にTRAIN番号を代入し、全てのキャラのNOWEXの全ての要素を0にする。[[BR]]
-次に@EVENTCOMを呼びだし、その後に対応する@COMを呼び出す。[[BR]]
-@COMが0でない値を返したならば@SOURCE_CHECK、@EVENTCOMENDを呼び出し、@SHOW_STATUSに戻る。[[BR]]
-@SOURCE_CHECK終了後、@EVENTCOMEND呼び出し前に全てのキャラのSOURCEの全ての要素を0にする。[[BR]]
-@SOURCE_CHECK終了後、@EVENTCOMENDが存在しないか@EVENTCOMEND内で一度もWAIT命令が行われない場合、@SHOW_STATUSの直前にWAITを発生させる。[[BR]]
-@COMが0を返したならば@SHOW_STATUSに戻る。[[BR]]
-なお、UPCHECK命令が実行されるとTARGETのPALAMにUPとDOWNの値が加算・減算され、UPとDOWNの全てに0が代入される。。[[BR]]
+入力結果を先の@COM_ABLExxの結果と照らし合わせ、実行可能なコマンドであれば対応する@COMxxを呼び出す流れになる。  
+まず、SELECTCOM変数にTRAIN番号を代入し、全てのキャラのNOWEXの全ての要素を0にする。  
+次に@EVENTCOMを呼びだし、その後に対応する@COMを呼び出す。  
+@COMが0でない値を返したならば@SOURCE_CHECK、@EVENTCOMENDを呼び出し、@SHOW_STATUSに戻る。  
+@SOURCE_CHECK終了後、@EVENTCOMEND呼び出し前に全てのキャラのSOURCEの全ての要素を0にする。  
+@SOURCE_CHECK終了後、@EVENTCOMENDが存在しないか@EVENTCOMEND内で一度もWAIT命令が行われない場合、@SHOW_STATUSの直前にWAITを発生させる。  
+@COMが0を返したならば@SHOW_STATUSに戻る。  
+なお、UPCHECK命令が実行されるとTARGETのPALAMにUPとDOWNの値が加算・減算され、UPとDOWNの全てに0が代入される。。  
 
 入力結果が実行可能なコマンドでなければ@USERCOMを呼びだし、@SHOW_STATUSに戻る。
 
 どこかでBEGIN命令が行われない限り、TRAINから出ることはない。
 
-==== ABLUP
+## ABLUP
 BEGIN ABLUP実行後。
 [[Thumb(ablup.gif, size=240x240, caption=フロー図)]]
 
 @SHOW_JUEL、@SHOW_ABLUP_SELECTを呼び出し、入力を要求する。
 
-入力が0～99の範囲内である場合、対応する@ABLUPを探す。[[BR]]
-対応する@ABLUPが定義されていれば@ABLUPを呼び出し、@SHOW_JUELに戻る。[[BR]]
-定義されていない場合、再度入力を要求する。[[BR]]
+入力が0～99の範囲内である場合、対応する@ABLUPを探す。  
+対応する@ABLUPが定義されていれば@ABLUPを呼び出し、@SHOW_JUELに戻る。  
+定義されていない場合、再度入力を要求する。  
 eramakerでは定義されていない場合は@SHOW_JUELからやり直していた。
 
-入力が0～99の範囲外である場合、@USERABLUPを呼び出し、@SHOW_JUELに戻る。[[BR]]
+入力が0～99の範囲外である場合、@USERABLUPを呼び出し、@SHOW_JUELに戻る。  
 Emuera1.705現在ではこの範囲を変える方法はない。
 
 どこかでBEGIN命令が行われない限り、ABLUPから出ることはない。
 
-==== AFTERTRAIN
-BEGIN AFTERTRAIN実行後。[[BR]]
+## AFTERTRAIN
+BEGIN AFTERTRAIN実行後。  
 @EVENTEND内でBEGIN命令が行われなかった場合、次に実行する処理がなくなりエラー終了する。
 [[Thumb(aftertrain.gif, size=120x120, caption=フロー図)]]
 
-==== TURNEND
-BEGIN TURNEND実行後。[[BR]]
+## TURNEND
+BEGIN TURNEND実行後。  
 @EVENTTURNEND内でBEGIN命令が行われなかった場合、次に実行する処理がなくなりエラー終了する。
 [[Thumb(turnend.gif, size=120x120, caption=フロー図)]]
 
-==== LOADGAME
-LOADGAME命令の実行時。[[BR]]
-BEGIN命令はRETURN命令を内包しBEGIN以下の文は決して実行されないが、LOADDATAとSAVEDATA命令はCALL命令と同様に元の場所に帰ってくる。[[BR]]
+## LOADGAME
+LOADGAME命令の実行時。  
+BEGIN命令はRETURN命令を内包しBEGIN以下の文は決して実行されないが、LOADDATAとSAVEDATA命令はCALL命令と同様に元の場所に帰ってくる。  
 ただし、LOADが実行された場合はもとの位置を忘れてLOADDATAENDへ遷移する。
 [[Thumb(loadgame.gif, size=240x240, caption=フロー図)]]
 
-==== SAVEGAME
-SAVEGAME命令の実行時。[[BR]]
+## SAVEGAME
+SAVEGAME命令の実行時。  
 @SAVEINFOを呼び出すタイミングは実際に書き込みが行われる直前である。
 [[Thumb(savegame.gif, size=240x240, caption=フロー図)]]
 
-==== LOADDATAEND
-LOADGAMEでLOADが実行された後、およびLOADDATA命令の実行後。[[BR]]
+## LOADDATAEND
+LOADGAMEでLOADが実行された後、およびLOADDATA命令の実行後。  
 LOADが行われた時点で呼び出し中の関数などこれまでの状態は全て消去される。
 [[Thumb(loaddataend1821.gif, size=240x240, caption=フロー図)]]
 
-eramakerだとここでは何もせず、@SHOW_SHOPに遷移する。[[BR]]
-Emueraでは、@SYSTEM_LOADENDが定義されていれば@SYSTEM_LOADENDを実行する。[[BR]]
-@SYSTEM_LOADEND終了までにBEGIN命令が行われれば、そちらへ遷移する。[[BR]]
+eramakerだとここでは何もせず、@SHOW_SHOPに遷移する。  
+Emueraでは、@SYSTEM_LOADENDが定義されていれば@SYSTEM_LOADENDを実行する。  
+@SYSTEM_LOADEND終了までにBEGIN命令が行われれば、そちらへ遷移する。  
 でなければ@EVENTLOADが定義されていれば@EVENTLOADを実行する。
 
-@EVENTLOAD終了までにBEGIN命令が行われれば、そちらへ遷移する。[[BR]]
+@EVENTLOAD終了までにBEGIN命令が行われれば、そちらへ遷移する。  
 BEGIN命令が行われなければ通常通り@SHOW_SHOPに遷移する。
