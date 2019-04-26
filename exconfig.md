@@ -1,31 +1,31 @@
-# コンフィグ設定の強制 
-Emueraはcsvフォルダ内に"_fixed.config"及び/又は"_default.config"というファイル名のファイルが存在するとこれらのファイルを読みに行きます。  
-各.configファイルの書式はemuera.configと同じです。
-各項目の意味は[[コンフィグ|config]]の項目を参照してください。
+# 컨피그 설정의 강제 
+Emuera는 csv 폴더 안에 "_fixed.config" 또는 "_default.config"라는 이름의 파일이 있으면 그 파일을 읽습니다.  
+각 config파일의 서식은 emuera.config와 같습니다.
+각 항목의 의미는[[컨피그|config]]의 항목을 참조해 주세요.
 
-各ファイルの優先度はEmueraがconfigファイルを読む順序に依存しています。  
-Emueraがコンフィグファイルを読む順序は
-```
-	csv¥_default.config
-	emuera.config
-	csv¥_fixed.config
-```
-の順であり、後から読まれた設定によって上書きされていきます。
-すなわち、_default.configの設定はemuera.configによって上書きされ、emuera.configの設定は_fixed.configによって上書きされます。
-なお、これらのファイルは上記のパス、ファイル名で存在していないと読み込まれません。  
-つまり、csvフォルダの中にサブフォルダを作ってその下に_fixed.configや_default.configを置いたり、default.configといったアンダーバーの抜けたファイル名にしたりしても読み込まれることはありません。
+각 파일의 우선 순위는 Emuera가 config 파일을 읽는 순서를 따라갑니다.  
+Emuera가 컨피그 파일을 읽는 순서는
+
+	1. csv\_default.config
+	2. emuera.config
+	3. csv\_fixed.config
+
+의 순서로, 나중에 읽힌 설정에 의해 덮어쓰기 됩니다.  
+	_default.config의 설정은 emuera.config에 의해 덮어씌워지며, emuera.config의 설정은_fixed.config에 의해 덮어씌워집니다.  
+또한 이러한 파일은 위의 경로, 파일명으로 존재하지 않으면 읽혀지지 않습니다.  
+	csv폴더 안에 폴더를 만들어 그 아래에_fixed.config나_default.config를 두거나, default.config처럼 언더바가 빠진 파일명으로 만들면 읽히지 않습니다.
 
 ## _fixed.config
-"_fixed.config"に設定されたオプションは"emuera.config"よりも優先されます。  
-また、"_fixed.config"で指定された項目はEmueraの設定ダイアログによって変更できなくなります。  
-"_fixed.config"は意図した動作をするために特定のオプションが必須である場合にのみ使用してください。  
-Emueraの行折り返し位置に依存しているスクリプトでは"ボタンの途中で行を折りかえさない"オプションをYESにする必要があります。  
-また、_Replace.csv・_Rename.csvを利用する必要があればこれらに関するオプションが必須です。  
-他に、SETCOLORを利用する場合には、背景色・文字色などを固定する必要があるでしょう。  
-しかし、特に必須でないオプションまで"_fixed.config"で設定を行うとユーザーによるカスタマイズができなくなってしまいます。  
-"_fixed.config"に設定する項目は最小限に留めるようにしてください。
+"_fixed.config"에 설정된 옵션은 "emuera.config"보다 우선됩니다.  
+그러므로 "_fixed.config"로 지정된 항목은 Emuera의 설정창으로 변경할 수 없게 됩니다.  
+"_fixed.config"는 의도한 동작을 하기 위해 특정 옵션이 필수인 경우에만 사용하십시오.  
+예를 들어 Emuera의 줄바꿈 위치에 의존하는 스크립트에서는 "버튼 중간에 행을 반복하지 않음" 옵션을 YES로 할 필요가 있습니다.  
+_Replace.csv, _Rename.csv를 이용할 필요가 있으면 이에 관한 옵션이 필수입니다.  
+그 밖에 SETCOLOR을 이용한다면 배경색·문자색 등을 고정할 필요가 있습니다.  
+그러나, 필수가 아닌 옵션까지 "_fixed.config"로 설정하면 유저 커스터마이즈가 불가능합니다.  
+"_fixed.config"로 설정하는 항목은 최소한으로 해 주세요.
 
 ## _default.config
-強制するほどではないけれども推奨したいオプションがある場合は、fixedの代わりに"_default.config"を使用します。  
-"_default.config"は"emuera.config"が存在しない場合、初期設定として使われます。  
-"emuera.config"が存在する場合には"emuera.config"で設定したオプションが優先されるので、ユーザーが設定したオプションを上書きすることはありません。
+강제할 정도는 아니지만 추천하는 옵션이 있는 경우는 fixed대신 "_default.config"를 사용합니다.  
+"_default.config"는 "emuera.config"가 존재하지 않을 경우 초기설정으로 사용됩니다.  
+"emuera.config"가 존재하는 경우에는 "emuera.config"에서 설정한 옵션이 우선되므로 사용자가 설정한 옵션을 덮어쓰는 일은 없습니다.
