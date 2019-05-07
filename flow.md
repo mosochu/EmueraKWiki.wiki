@@ -1,137 +1,145 @@
-# フロー図
-フロー図は[[http://logicnet.dk/DiagramDesigner/ DiagramDesigner]]を用いて作成した。  
-データファイルは[[LinkAttach(flow1821.ddd, caption=こちら)]]。 
+# 순서도
+순서도는 [Diagram Designer](http://logicnet.dk/DiagramDesigner/)를 이용해 작성했습니다.  
+데이터 파일은 [이쪽](https://osdn.net/projects/emuera/wiki/flow/attach/flow1821.ddd) 
 
-以下の説明文中で特に明示されていない場合は文の主語はEmuera.exeである。
+이하의 설명문 중에서 특별히 명시되어 있지 않은 경우는 문장의 주어는 Emuera.exe입니다.
 
 ## TITLE
-起動してerbを読み終えた後、およびBEGIN TITLE実行後。
-[[Thumb(title.gif, size=240x240, caption=フロー図)]]
-@SYSTEM_TITLEが定義されていればそれを呼び出し、他には何もしない。  
-@SYSTEM_TITLE中でBEGIN命令やLOADDATA命令が行われずにRETURNされると次に実行する処理がなくなりエラー終了する。
+시작해서 erb를 다 로드 하고 BEGIN TITLE 실행한 후.  
+![TITLE 순서도](/title.gif "TITLE")  
+@SYSTEM_TITLE이 정의되어 있으면 그것을 호출, 그 외에는 아무것도 안 합니다.  
+@SYSTEM_TITLE중 BEGIN명령과 LOADDATA명령이 이루어지지 않고 RETURN되면 다음에 실행할 작업이 없어 오류로 종료됩니다.
 
-@SYSTEM_TITLEが定義されていなければ標準のタイトル処理を行う。  
-標準のタイトル画面の"[0] 最初からはじめる"などの文字は変更可能である。  
-詳細は[replace _replace.csv]を参照。
+@SYSTEM_TITLE이 정의되지 않으면 기본값으로 제목 처리를 한다.  
+기본값의 타이틀 화면의 "[0]처음부터 시작"등의 문자는 변경 가능하다.  
+상세한 내용은 [[_replace.csv|replace]]를 참조.
 
-"[0] 最初からはじめる"が選択された場合、まずデータの初期化を行う。  
-具体的にはSTRやPRINTLVの初期値の設定（RESETDATA命令と同じ）、ADDCHARA 0など。  
-次にBEGIN FIRSTを実行し、FIRSTへ遷移する。
+"[0]처음부터 시작"이 선택되었을 경우, 우선 데이터를 초기화한다.  
+구체적으로는 STR과 PRINTLV의 초기값 설정(RESETDATA명령과 같음), ADDCHARA 0등.  
+다음으로 BEGIN FIRST를 실행해 FIRST로 이동합니다.
 
-"[1] ロードしてはじめる"が選択された場合、@TITLE_LOADGAMEが定義されていればそれを呼び出す。  
-定義されていなければ標準のロード画面を表示する。  
-LOADGAMEで呼ばれる画面とは微妙に異なる。
+"[1]로드하고 시작"이 선택된 경우 @TITLE_LOADGAME가 정의되어 있으면 그것을 로드한다.  
+정의되어 있지 않으면 기본값의 로드 화면을 표시합니다.  
+LOADGAME에서 불리는 화면과는 미묘하게 다릅니다.
 
 ## FIRST
-タイトル画面で"[0] 最初からはじめる"を選んだ時、およびBEGIN FIRST実行後。  
-@EVENTFIRST内でBEGIN命令が行われなかった場合、次に実行する処理がなくなりエラー終了する。  
-[[Thumb(first.gif, size=120x120, caption=フロー図)]]
+타이틀 화면에서 "[0]처음부터 시작"을 택했을 때, 및 BEGIN FIRST실행 후.  
+@EVENTFIRST내에서 BEGIN명령을 하지 않은 경우, 다음에 실행할 작업이 없어 오류로 종료됩니다.  
+![FIRST 순서도](/first.gif "FIRST")  
 
 ## SHOP
-ロード後、およびBEGIN SHOP実行後。  
-ロード後の場合は@EVENTSHOPの処理を行わない。  
-[[Thumb(shop.gif, size=240x240, caption=フロー図)]]
+로드 후 및 BEGIN SHOP 실행 후.  
+로드 후의 경우 @EVENTSHOP 처리를 하지 않습니다.  
+![SHOP 순서도](/shop.gif "SHOP")  
 
-@SHOW_SHOP呼び出し後に入力を要求する。
-この入力において、0～99が入力されると購入処理、それ以外が入力されると@USERSHOPを呼び出す。  
-この範囲は_replace.csvによって変更可能である。詳細は[replace _replace.csv]を参照。  
-なお、PRINT_ITEMSHOP命令で表示されるアイテムの範囲はITEMNAMEとITEMSALESの要素数のいずれか小さい方まで（標準は1000）。
 
-購入処理が呼ばれた場合、対応するITEMSALESが0以外であるか、MONEYがITEMPRICEより大きいかどうかを判定する。  
-購入判定に失敗した場合、再度入力を要求する。  
-eramakerでは購入に失敗した場合は@SHOW_SHOPからやり直していた。
+@SHOW_SHOP호출 후에 입력을 요구한다.
+이 입력에서 0~99가 입력되면 구입 처리, 그밖의 값이 입력되면 @USERSHOP을 호출합니다.  
+이 범위는 _replace.csv에 의해 변경 가능하다.상세한 내용은 [replace _replace.csv]를 참조.  
+또한 PRINT_ITEMSHOP명령으로 표시되는 아이템의 범위는 ITEMNAME와 ITEMSALES의 크기중 작은 값으로 처리됩니다(기본값은 1000).
 
-購入判定に成功した場合、BOUGHT変数にITEM番号を代入し、ITEM:BOUGHTを1増やし、MONEYをITEMPRICE:BOUGHTだけ減らす。  
-@EVENTBUYを呼び出し@SHOW_SHOPへ戻る。
+구매 처리가 불린 경우 대응되는 ITEMSALES가 0이 아닌지, MONEY가 ITEMPRICE보다 큰지  판정한다.  
+구입판정에 실패하면 다시 입력을 요구한다.  
+eramaker에서는 구입에 실패했을 경우 @SHOW_SHOP부터 다시 시작했습니다.
 
-どこかでBEGIN命令が行われない限り、SHOPから出ることはない。
+구입 판정에 성공할 경우 BOUGHT변수가 ITEM번호를 대입하고 ITEM:BOUGHT를 1 늘리고 MONEY를 ITEMPRICE:BOUGHT만 줄인다.  
+@EVENTBUY를 호출, @SHOW_SHOP으로 돌아간다.
+
+어디선가 BEGIN 명령이 이뤄지지 않는 한 SHOP에서 나오지는 않는다.
 
 ## TRAIN
-BEGIN TRAIN実行後。
-[[Thumb(train.gif, size=240x240, caption=フロー図)]]
+BEGIN TRAIN 실행 후.
+![TRAIN 순서도](/train.gif "TRAIN")  
 
-まず一部の変数の初期化を行う。  
-具体的には、ASSIPLAY:0に0、PREVCOM:0、NEXTCOM:0に-1を代入する。  
-さらにTFLAGを全て0にし、全てのキャラのGOTJUEL、TEQUIP、EX、PALAM、SOURCEを全て0にする。  
-最後に全てのキャラのSTAIN:2に2、STAIN:3に1、STAIN:4に8、その他に0を代入する。
 
-TRAINを出るときには初期化を行わないので、SHOPでセーブするとセーブデータにこれらの値が残ることになる。  
-@SAVEINFOなどでキャラのGOTJUEL、TEQUIP、EX、PALAMなどに0を代入しておくことでセーブデータのサイズを節約することができる。  
+우선 일부 변수의 초기화를 실시한다.  
+구체적으로는 ASSIPLAY:0에 0을 대입하고, PREVCOM:0, NEXTCOM:0에 -1을 대입한다.  
+또 TFLAG를 모두 0으로 모든 캐릭터의 GOTJUEL, TEQUIP, EX, PALAM, SOURCE을 모두 0으로 합니다.  
+끝으로 모든 캐릭터의 STAIN:2에 2, STAIN:3에 1, STAIN:4에 8, 그 밖에는 0을 대입한다.
 
-NEXTCOMに非負の値を代入した場合の動作は重大な不具合を抱えているためここでは解説しない。  
-EmueraのNEXTCOMは旧来のコードの動作を前記不具合を含めて再現する目的で実装されたものであり、新規の利用は想定されていない。  
-CALLTRAIN命令に関しては[[拡張命令|excom]]を参照。
+TRAIN을 나올 때는 초기화를 하지 않기 때문에 SHOP에서 세이브하면 세이브 데이터에 이들 값이 남게 된다.  
+@SAVEINFO등으로 캐릭터 GOTJUEL, TEQUIP, EX, PALAM등에 0을 대입하는 것으로 세이브 데이터의 크기를 줄일 수 있다.  
 
-@SHOW_STATUS呼び出し後に実行可能なTRAINを表示する。  
-TRAINNAMEが定義されているものについて、@COM_ABLExxを探す。  
-探索範囲（図中のMAX_TRAIN）はEmueraではVariableSize.csvで指定したTRAINNAMEの範囲まで、eramakerなら2147483647まで。  
-@COM_ABLExxが定義されていないか、0以外の値を返したなら実行可能なのでTRAINNAMEを表示する。  
-@COM_ABLExxが0を返したなら実行できないのでTRAINNAMEを表示しない。  
-この時に実行可能かどうかを記憶しておく。（実行時に再度@COM_ABLExxを呼び出すわけではない。）
+NEXTCOM에 음수 값을 대입했을 경우의 동작은 심각한 결함이 있기 때문에 여기서는 해설하지 않습니다.  
+Emuera의 NEXTCOM은 기존 코드의 동작을 위의 결함을 포함해 재현할 목적으로 구현된 것으로 새로 이용하는 것은 지양해야 합니다.  
+CALLTRAIN 명령에 관해서는 [[확장 명령어|excom]]를 참조하세요.
 
-TRAINNAMEの表示が終わったら@SHOW_USERCOMを呼び出す。  
-@SHOW_USERCOM後、入力の前にUP、DOWN、LOSEBASEを初期化する。  
-その後、入力を要求する。
+@SHOW_STATUS호출 후에 실행 가능한 TRAIN을 표시합니다.  
+TRAINNAME이 정의된 것을 @COM_ABLExx를 찾습니다.  
+탐색 범위(그림의 MAX_TRAIN)은 Emuera에서는 VariableSize.csv에서 지정한 TRAINNAME의 범위까지, eramaker라면 2147483647까지.  
+@COM_ABLExx가 정의되지 않거나 0 이외의 값을 반환한다면 실행 가능하므로 TRAINNAME을 표시한다.  
+@COM_ABLExx가 0을 반환한다면 실행할 수 없으므로 TRAINNAME을 표시하지 않는다.  
+이 때 실행 여부를 기억한다.(실행 시 다시 @COM_ABLExx를 호출하지 않음.)
 
-入力結果を先の@COM_ABLExxの結果と照らし合わせ、実行可能なコマンドであれば対応する@COMxxを呼び出す流れになる。  
-まず、SELECTCOM変数にTRAIN番号を代入し、全てのキャラのNOWEXの全ての要素を0にする。  
-次に@EVENTCOMを呼びだし、その後に対応する@COMを呼び出す。  
-@COMが0でない値を返したならば@SOURCE_CHECK、@EVENTCOMENDを呼び出し、@SHOW_STATUSに戻る。  
-@SOURCE_CHECK終了後、@EVENTCOMEND呼び出し前に全てのキャラのSOURCEの全ての要素を0にする。  
-@SOURCE_CHECK終了後、@EVENTCOMENDが存在しないか@EVENTCOMEND内で一度もWAIT命令が行われない場合、@SHOW_STATUSの直前にWAITを発生させる。  
-@COMが0を返したならば@SHOW_STATUSに戻る。  
-なお、UPCHECK命令が実行されるとTARGETのPALAMにUPとDOWNの値が加算・減算され、UPとDOWNの全てに0が代入される。。  
+TRAINNAME의 표시가 끝나면 @SHOW_USERCOM을 불러낸다.  
+@SHOW_USERCOM 후, 입력하기 전에 UP, DOWN, LOSEBASE을 초기화한다.  
+이후 입력을 요구한다.
 
-入力結果が実行可能なコマンドでなければ@USERCOMを呼びだし、@SHOW_STATUSに戻る。
+입력 결과를 앞의 @COM_ABLExx의 결과와 비교, 실행 가능한 명령인 경우 대응하는 @COMxx를 호출합니다.  
+우선 SELECTCOM변수에 TRAIN번호를 대입하고 모든 캐릭터의 NOWEX의 모든 값를 0으로 한다.  
+다음에 @EVENTCOM을 호출 이후에 대응하는 @COM을 불러낸다.  
+@COM이 0이 아닌 값을 반환했다면 @SOURCE_CHECK @EVENTCOMEND를 호출 @SHOW_STATUS로 돌아온다.  
+@SOURCE_CHECK가 끝난 뒤 @EVENTCOMEND 호출 전에 모든 캐릭터의 SOURCE의 모든 요소를 0으로 한다.  
+@SOURCE_CHECK가 끝난 뒤@EVENTCOMEND가 존재하지 않거나 @EVENTCOMEND에서 한번도 WAIT명령이 없는 경우 @SHOW_STATUS의 직전에 WAIT를 발생시킨다.  
+@COM이 0을 반환했다면 @SHOW_STATUS에 돌아옵니다.  
+또한 UPCHECK명령이 실행되면 TARGET의 PALAM에 UP과 DOWN의 값이 가·감산되고 UP과 DOWN 모두 0이 대입됩니다.  
 
-どこかでBEGIN命令が行われない限り、TRAINから出ることはない。
+입력 결과가 실행 가능한 명령이 아니면 @USERCOM을 호출 @SHOW_STATUS에 돌아옵니다.
+
+어디선가 BEGIN 명령을 하지 않는 한, TRAIN에서 나오지는 않는다.
 
 ## ABLUP
-BEGIN ABLUP実行後。
-[[Thumb(ablup.gif, size=240x240, caption=フロー図)]]
+BEGIN ABLUP 실행 후.  
+![ABLUP 순서도](/ablup.gif "ABLUP")  
 
-@SHOW_JUEL、@SHOW_ABLUP_SELECTを呼び出し、入力を要求する。
 
-入力が0～99の範囲内である場合、対応する@ABLUPを探す。  
-対応する@ABLUPが定義されていれば@ABLUPを呼び出し、@SHOW_JUELに戻る。  
-定義されていない場合、再度入力を要求する。  
-eramakerでは定義されていない場合は@SHOW_JUELからやり直していた。
+@SHOW_JUEL, @SHOW_ABLUP_SELECT를 호출해 입력을 요구한다.
 
-入力が0～99の範囲外である場合、@USERABLUPを呼び出し、@SHOW_JUELに戻る。  
-Emuera1.705現在ではこの範囲を変える方法はない。
+입력이 0~99의 범위 내인 경우 해당되는 @ABLUP을 찾는다.  
+해당되는 @ABLUP이 정의되어 있으면 @ABLUP을 호출 @SHOW_JUEL로 돌아간다.  
+정의되지 않은 경우 다시 입력을 요구한다.  
+eramaker에서는 정의되지 않을 경우 @SHOW_JUEL부터 다시 시작했습니다.
 
-どこかでBEGIN命令が行われない限り、ABLUPから出ることはない。
+입력이 0~99의 범위 밖일 경우 @USERABLUP을 호출 @SHOW_JUEL로 돌아간다.  
+Emuera1.705현재는 이 범위를 바꾸는 방법은 없다.
+
+어디선가 BEGIN 명령을 하지 않는 한 ABLUP에서 나오지는 않는다.
 
 ## AFTERTRAIN
-BEGIN AFTERTRAIN実行後。  
-@EVENTEND内でBEGIN命令が行われなかった場合、次に実行する処理がなくなりエラー終了する。
-[[Thumb(aftertrain.gif, size=120x120, caption=フロー図)]]
+BEGIN AFTERTRAIN 실행후  
+@EVENTEND에서 BEGIN명령이 없는 경우, 다음에 실행하는 작업이 없어 에러로 종료됩니다.  
+![AFTERTRAIN 순서도](/aftertrain.gif "AFTERTRAIN")  
 
-## TURNEND
-BEGIN TURNEND実行後。  
-@EVENTTURNEND内でBEGIN命令が行われなかった場合、次に実行する処理がなくなりエラー終了する。
-[[Thumb(turnend.gif, size=120x120, caption=フロー図)]]
+
+## TURND
+BEGIN TURNEND실행후  
+@EVENTTURNEND내에서 BEGIN명령을 하지 않은 경우, 다음에 실행하는 작업이 없어 에러로 종료됩니다.  
+![TURND 순서도](/turnend.gif "TURND")  
+
 
 ## LOADGAME
-LOADGAME命令の実行時。  
-BEGIN命令はRETURN命令を内包しBEGIN以下の文は決して実行されないが、LOADDATAとSAVEDATA命令はCALL命令と同様に元の場所に帰ってくる。  
-ただし、LOADが実行された場合はもとの位置を忘れてLOADDATAENDへ遷移する。
-[[Thumb(loadgame.gif, size=240x240, caption=フロー図)]]
+LOADGAME 명령 실행 시.  
+BEGIN 명령은 RETURN 명령을 포함하고 BEGIN 다음 문장은 실행되지 않지만 LOADDATA와 SAVEDATA 명령은 CALL 명령과 마찬가지로 원래 위치로 돌아옵니다.  
+단, LOAD가 실행되었을 경우는 원래의 위치를 잊고 LOADDATAEND로 이동합니다.  
+![LOADGAME 순서도](/loadgame.gif "LOADGAME")  
 
 ## SAVEGAME
-SAVEGAME命令の実行時。  
-@SAVEINFOを呼び出すタイミングは実際に書き込みが行われる直前である。
-[[Thumb(savegame.gif, size=240x240, caption=フロー図)]]
+SAVEGAME 명령 실행 시.  
+@SAVEINFO을 불러내는 타이밍은 실제로 세이브하기 직전이다.  
+![SAVEGAME 순서도](/savegame.gif "SAVEGAME")  
+
+
 
 ## LOADDATAEND
-LOADGAMEでLOADが実行された後、およびLOADDATA命令の実行後。  
-LOADが行われた時点で呼び出し中の関数などこれまでの状態は全て消去される。
-[[Thumb(loaddataend1821.gif, size=240x240, caption=フロー図)]]
+LOADGAME에서 LOAD가 실행된 후 및 LOADDATA 명령 실행 후.  
+LOAD가 이루어진 시점에서 호출 중인 함수 등 지금까지의 상태는 모두 삭제된다.  
+![LOADDATAEND 순서도](/loaddataend.gif "LOADDATAEND")  
 
-eramakerだとここでは何もせず、@SHOW_SHOPに遷移する。  
-Emueraでは、@SYSTEM_LOADENDが定義されていれば@SYSTEM_LOADENDを実行する。  
-@SYSTEM_LOADEND終了までにBEGIN命令が行われれば、そちらへ遷移する。  
-でなければ@EVENTLOADが定義されていれば@EVENTLOADを実行する。
 
-@EVENTLOAD終了までにBEGIN命令が行われれば、そちらへ遷移する。  
-BEGIN命令が行われなければ通常通り@SHOW_SHOPに遷移する。
+eramaker에서는 아무것도 하지 않고, @SHOW_SHOP로 이동합니다.  
+Emuera에서는 @SYSTEM_LOADEND가 정의되어 있다면 @SYSTEM_LOADEND를 실행한다.  
+@SYSTEM_LOADEND 종료까지 BEGIN명령이 있으면 그곳으로 이동합니다.  
+아니면 @EVENTLOAD가 정의되어 있다면 @EVENTLOAD를 실행합니다.
+
+@EVENTLOAD종료까지 BEGIN명령을 하면 그곳으로 이동합니다.  
+BEGIN명령이 없으면 정상적으로 @SHOW_SHOP에 이동합니다.
