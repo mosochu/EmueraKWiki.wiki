@@ -1,5 +1,5 @@
 # 순서도
-순서도는 [Diagram Designer](http://logicnet.dk/DiagramDesigner/를 이용해 작성했습니다.  
+순서도는 [Diagram Designer](http://logicnet.dk/DiagramDesigner/)를 이용해 작성했습니다.  
 데이터 파일은 [이쪽](https://osdn.net/projects/emuera/wiki/flow/attach/flow1821.ddd) 
 
 이하의 설명문 중에서 특별히 명시되어 있지 않은 경우는 문장의 주어는 Emuera.exe입니다.
