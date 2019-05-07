@@ -6,7 +6,7 @@
 
 ## TITLE
 시작해서 erb를 다 로드 하고 BEGIN TITLE 실행한 후.  
-![TITLE 순서도](/title.gif "TITLE")  
+![TITLE 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/title.gif "TITLE")  
 @SYSTEM_TITLE이 정의되어 있으면 그것을 호출, 그 외에는 아무것도 안 합니다.  
 @SYSTEM_TITLE중 BEGIN명령과 LOADDATA명령이 이루어지지 않고 RETURN되면 다음에 실행할 작업이 없어 오류로 종료됩니다.
 
@@ -25,12 +25,12 @@ LOADGAME에서 불리는 화면과는 미묘하게 다릅니다.
 ## FIRST
 타이틀 화면에서 "[0]처음부터 시작"을 택했을 때, 및 BEGIN FIRST실행 후.  
 @EVENTFIRST내에서 BEGIN명령을 하지 않은 경우, 다음에 실행할 작업이 없어 오류로 종료됩니다.  
-![FIRST 순서도](/first.gif "FIRST")  
+![FIRST 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/first.gif "FIRST")  
 
 ## SHOP
 로드 후 및 BEGIN SHOP 실행 후.  
 로드 후의 경우 @EVENTSHOP 처리를 하지 않습니다.  
-![SHOP 순서도](/shop.gif "SHOP")  
+![SHOP 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/shop.gif "SHOP")  
 
 
 @SHOW_SHOP호출 후에 입력을 요구한다.
@@ -49,7 +49,7 @@ eramaker에서는 구입에 실패했을 경우 @SHOW_SHOP부터 다시 시작�
 
 ## TRAIN
 BEGIN TRAIN 실행 후.
-![TRAIN 순서도](/train.gif "TRAIN")  
+![TRAIN 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/train.gif "TRAIN")  
 
 
 우선 일부 변수의 초기화를 실시한다.  
@@ -90,7 +90,7 @@ TRAINNAME의 표시가 끝나면 @SHOW_USERCOM을 불러낸다.
 
 ## ABLUP
 BEGIN ABLUP 실행 후.  
-![ABLUP 순서도](/ablup.gif "ABLUP")  
+![ABLUP 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/)ablup.gif "ABLUP")  
 
 
 @SHOW_JUEL, @SHOW_ABLUP_SELECT를 호출해 입력을 요구한다.
@@ -108,32 +108,32 @@ Emuera1.705현재는 이 범위를 바꾸는 방법은 없다.
 ## AFTERTRAIN
 BEGIN AFTERTRAIN 실행후  
 @EVENTEND에서 BEGIN명령이 없는 경우, 다음에 실행하는 작업이 없어 에러로 종료됩니다.  
-![AFTERTRAIN 순서도](/aftertrain.gif "AFTERTRAIN")  
+![AFTERTRAIN 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/)aftertrain.gif "AFTERTRAIN")  
 
 
 ## TURND
 BEGIN TURNEND실행후  
 @EVENTTURNEND내에서 BEGIN명령을 하지 않은 경우, 다음에 실행하는 작업이 없어 에러로 종료됩니다.  
-![TURND 순서도](/turnend.gif "TURND")  
+![TURND 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/)turnend.gif "TURND")  
 
 
 ## LOADGAME
 LOADGAME 명령 실행 시.  
 BEGIN 명령은 RETURN 명령을 포함하고 BEGIN 다음 문장은 실행되지 않지만 LOADDATA와 SAVEDATA 명령은 CALL 명령과 마찬가지로 원래 위치로 돌아옵니다.  
 단, LOAD가 실행되었을 경우는 원래의 위치를 잊고 LOADDATAEND로 이동합니다.  
-![LOADGAME 순서도](/loadgame.gif "LOADGAME")  
+![LOADGAME 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/)loadgame.gif "LOADGAME")  
 
 ## SAVEGAME
 SAVEGAME 명령 실행 시.  
 @SAVEINFO을 불러내는 타이밍은 실제로 세이브하기 직전이다.  
-![SAVEGAME 순서도](/savegame.gif "SAVEGAME")  
+![SAVEGAME 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/)savegame.gif "SAVEGAME")  
 
 
 
 ## LOADDATAEND
 LOADGAME에서 LOAD가 실행된 후 및 LOADDATA 명령 실행 후.  
 LOAD가 이루어진 시점에서 호출 중인 함수 등 지금까지의 상태는 모두 삭제된다.  
-![LOADDATAEND 순서도](/loaddataend.gif "LOADDATAEND")  
+![LOADDATAEND 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/)loaddataend.gif "LOADDATAEND")  
 
 
 eramaker에서는 아무것도 하지 않고, @SHOW_SHOP로 이동합니다.  
