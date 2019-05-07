@@ -1,5 +1,5 @@
 # 순서도
-순서도는 [Diagram Designer](http://logicnet.dk/DiagramDesigner/)를 이용해 작성했습니다.  
+순서도는 [Diagram Designer](http://logicnet.dk/DiagramDesigner/를 이용해 작성했습니다.  
 데이터 파일은 [이쪽](https://osdn.net/projects/emuera/wiki/flow/attach/flow1821.ddd) 
 
 이하의 설명문 중에서 특별히 명시되어 있지 않은 경우는 문장의 주어는 Emuera.exe입니다.
@@ -90,7 +90,7 @@ TRAINNAME의 표시가 끝나면 @SHOW_USERCOM을 불러낸다.
 
 ## ABLUP
 BEGIN ABLUP 실행 후.  
-![ABLUP 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/)ablup.gif "ABLUP")  
+![ABLUP 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/ablup.gif "ABLUP")  
 
 
 @SHOW_JUEL, @SHOW_ABLUP_SELECT를 호출해 입력을 요구한다.
@@ -108,32 +108,32 @@ Emuera1.705현재는 이 범위를 바꾸는 방법은 없다.
 ## AFTERTRAIN
 BEGIN AFTERTRAIN 실행후  
 @EVENTEND에서 BEGIN명령이 없는 경우, 다음에 실행하는 작업이 없어 에러로 종료됩니다.  
-![AFTERTRAIN 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/)aftertrain.gif "AFTERTRAIN")  
+![AFTERTRAIN 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/aftertrain.gif "AFTERTRAIN")  
 
 
 ## TURND
 BEGIN TURNEND실행후  
 @EVENTTURNEND내에서 BEGIN명령을 하지 않은 경우, 다음에 실행하는 작업이 없어 에러로 종료됩니다.  
-![TURND 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/)turnend.gif "TURND")  
+![TURND 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/turnend.gif "TURND")  
 
 
 ## LOADGAME
 LOADGAME 명령 실행 시.  
 BEGIN 명령은 RETURN 명령을 포함하고 BEGIN 다음 문장은 실행되지 않지만 LOADDATA와 SAVEDATA 명령은 CALL 명령과 마찬가지로 원래 위치로 돌아옵니다.  
 단, LOAD가 실행되었을 경우는 원래의 위치를 잊고 LOADDATAEND로 이동합니다.  
-![LOADGAME 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/)loadgame.gif "LOADGAME")  
+![LOADGAME 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/loadgame.gif "LOADGAME")  
 
 ## SAVEGAME
 SAVEGAME 명령 실행 시.  
 @SAVEINFO을 불러내는 타이밍은 실제로 세이브하기 직전이다.  
-![SAVEGAME 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/)savegame.gif "SAVEGAME")  
+![SAVEGAME 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/savegame.gif "SAVEGAME")  
 
 
 
 ## LOADDATAEND
 LOADGAME에서 LOAD가 실행된 후 및 LOADDATA 명령 실행 후.  
 LOAD가 이루어진 시점에서 호출 중인 함수 등 지금까지의 상태는 모두 삭제된다.  
-![LOADDATAEND 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/)loaddataend.gif "LOADDATAEND")  
+![LOADDATAEND 순서도](https://github.com/mosochu/EmueraKWiki/blob/master/src/loaddataend.gif "LOADDATAEND")  
 
 
 eramaker에서는 아무것도 하지 않고, @SHOW_SHOP로 이동합니다.  
